@@ -1,69 +1,80 @@
 # 📺 Site-Netflix
 
-Projeto criado no **1° ano do Ensino Médio Técnico em Informática**, inspirado na interface da Netflix.
-Foi desenvolvido por mim, **Breno Martins de Souza** e  meu colega **Daniel de Jesus Leal** com foco em prática e aprendizado inicial de desenvolvimento web.
+Site de estudo inspirado na interface da Netflix, feito no **1º ano do Ensino Médio Técnico em Informática** por Breno Martins de Souza e Daniel de Jesus Leal. O objetivo era praticar HTML, CSS, Bootstrap e os primeiros passos com PHP e MySQL.
 
-> **Atenção:** Todos os direitos referentes a Netflix, filmes e séries utilizados pertencem aos seus respectivos donos.  
-> Este projeto foi feito apenas para estudo.
+> Todos os direitos sobre a marca Netflix e sobre os filmes e séries cujas imagens aparecem no site pertencem aos seus donos. Este projeto foi feito apenas para estudo e não está ligado à Netflix.
 
-## 📌 Descrição Geral
+## Páginas
 
-O *Site-Netflix* é um site simples inspirado no layout da Netflix, desenvolvido quando eu ainda estava aprendendo HTML, CSS e um pouco de PHP.  
-O objetivo era praticar:
+| Arquivo | Conteúdo |
+|---|---|
+| `index.php` | Página inicial |
+| `planos.php` | Planos de assinatura |
+| `cadastrar.php` | Cadastro de assinante (grava no MySQL) |
+| `login.php` | Login (consulta o MySQL) |
+| `perfil.php` / `logout.php` | Página aberta após o login, e saída |
+| `filmes*.php`, `series*.php`, `documentarios*.php` | Catálogo por categoria |
 
-- Estruturação de páginas com HTML  
-- Estilização com CSS e Bootstrap  
-- Introdução ao PHP  
-- Um pequeno sistema de login utilizando MySQL
+## Tecnologias
 
-Este projeto **não tem objetivo de ser uma cópia funcional da Netflix**, mas sim uma forma de aprendizado.
+- HTML5, CSS3 e Bootstrap
+- JavaScript e jQuery
+- PHP
+- MySQL
 
-## 🛠️ Tecnologias Utilizadas
+## Como executar
 
-- **HTML5**
-- **CSS3**
-- **Bootstrap**
-- **JavaScript**
-- **PHP (básico)**
-- **MySQL**
+### Pré-requisitos
 
-## 🚀 Status do Projeto
+- [XAMPP](https://www.apachefriends.org/) (Apache + PHP + MySQL)
 
-✔️ Projeto concluído no contexto de estudos  
-❌ Não pretendo continuar o desenvolvimento
+### Passos
 
-## ▶️ Como Rodar o Projeto
+1. Copie a pasta do projeto para `htdocs` do XAMPP, com o nome `Site-Netflix`.
+2. No painel do XAMPP, inicie o **Apache** e o **MySQL**.
+3. Para usar cadastro e login, crie o banco no phpMyAdmin (`http://localhost/phpmyadmin`):
 
-1. Baixe ou clone este repositório.
-2. Instale o **XAMPP**.
-3. Coloque o projeto dentro da pasta `htdocs`.
-4. Inicie o **Apache** e **MySQL**.
-5. (Opcional) Configure o banco de dados caso queira usar o login básico.
-6. Acesse no navegador: `http://localhost/Site-Netflix`
+   ```sql
+   CREATE DATABASE netflix;
+   USE netflix;
 
-## 📱 Funcionalidades
+   CREATE TABLE assinantes (
+     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+     email VARCHAR(50) NOT NULL UNIQUE,
+     senha VARCHAR(25) NOT NULL,
+     nome VARCHAR(50) NOT NULL,
+     telefone VARCHAR(11) NOT NULL,
+     cpf VARCHAR(11) NOT NULL UNIQUE,
+     plano VARCHAR(8)
+   );
+   ```
 
-- Site responsivo usando CSS e Bootstrap  
-- Interface inspirada na Netflix  
-- Sistema básico de login
+   A conexão está em `config.php`: usuário `root`, sem senha, banco `netflix` (padrão do XAMPP).
 
-## 📦 Pré-requisitos
+4. Acesse `http://localhost/Site-Netflix` no navegador.
 
-- **XAMPP** instalado  
-- Projeto dentro da pasta **htdocs**
+Sem o banco, as páginas abrem normalmente, mas cadastro e login não funcionam.
 
-## 👥 Autores
+## Limitações conhecidas
 
-### **Breno Martins de Souza**  
-📞 11 94935-7107  
-🔗 LinkedIn: https://www.linkedin.com/in/brenomartinsdev/  
-🐙 GitHub: https://github.com/Berneos  
+Este foi um dos meus primeiros projetos, e o código mostra isso:
 
-### **Daniel de Jesus Leal**  
-📞 11 98819-9876  
-🔗 LinkedIn: https://www.linkedin.com/in/daniel-leal-756996309  
-🐙 GitHub: https://github.com/Danieu1706  
+- As consultas SQL montam a string com os dados do formulário, o que permite *SQL injection*.
+- As senhas ficam no banco em texto puro.
 
-## 📄 Licença
+Hoje eu usaria *prepared statements* (`mysqli_prepare`) e `password_hash` / `password_verify`. O projeto fica aqui como registro da minha evolução e não deve ser usado como base para um sistema real.
+
+## Status
+
+Concluído no contexto de estudos, sem planos de continuar.
+
+## Autores
+
+| Pessoa | Links |
+|---|---|
+| Breno Martins de Souza | [GitHub](https://github.com/Berneos) · [LinkedIn](https://www.linkedin.com/in/brenomartinsdev/) |
+| Daniel de Jesus Leal | [GitHub](https://github.com/Danieu1706) · [LinkedIn](https://www.linkedin.com/in/daniel-leal-756996309) |
+
+## Licença
 
 Nenhuma. Projeto educacional.
